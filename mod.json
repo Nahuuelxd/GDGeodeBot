@@ -1,0 +1,75 @@
+{
+    "geode": "v6.0.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "gdgeodebot.bridge",
+    "name": "GDGeodeBot",
+    "version": "v0.1.0",
+    "developer": "GDGeodeBot",
+    "description": "Geode mod bridge exposing Geometry Dash state, objects, events, debug overlay, and direct input control for external AI agents.",
+    "repository": "https://github.com/example/GDGeodeBot",
+    "settings": {
+        "bot-enabled": {
+            "name": "Allow External Bot Input",
+            "description": "Master switch allowing the external bridge client to send PRESS/RELEASE commands into Geometry Dash.",
+            "type": "bool",
+            "default": false
+        },
+        "debug-overlay-default": {
+            "name": "Show Debug Overlay on Level Enter",
+            "description": "Automatically show the diagnostic overlay when entering a level (can still be toggled with F3).",
+            "type": "bool",
+            "default": true
+        },
+        "bridge-enabled": {
+            "name": "Enable Localhost Bridge Server",
+            "description": "Starts the local TCP NDJSON bridge server so an external client can read state and send inputs.",
+            "type": "bool",
+            "default": true
+        },
+        "bridge-port": {
+            "name": "Bridge TCP Port",
+            "description": "Localhost TCP port (127.0.0.1) used by the GDGeodeBot bridge.",
+            "type": "int",
+            "default": 49231,
+            "min": 1024,
+            "max": 65535
+        },
+        "bridge-stream-hz": {
+            "name": "Bridge Stream Rate (Hz)",
+            "description": "Maximum frequency at which state snapshots are pushed over the TCP bridge (1-240 Hz).",
+            "type": "int",
+            "default": 60,
+            "min": 1,
+            "max": 240
+        },
+        "input-timeout-ms": {
+            "name": "Input Watchdog Timeout (ms)",
+            "description": "Automatically releases held bot inputs if no message/heartbeat arrives within this duration (0 disables timeout).",
+            "type": "int",
+            "default": 500,
+            "min": 0,
+            "max": 10000
+        },
+        "nearby-lookahead-x": {
+            "name": "Nearby Object Lookahead (Units)",
+            "description": "Horizontal distance ahead of the player to scan for nearby objects.",
+            "type": "int",
+            "default": 600,
+            "min": 100,
+            "max": 3000
+        },
+        "nearby-lookbehind-x": {
+            "name": "Nearby Object Lookbehind (Units)",
+            "description": "Horizontal distance behind the player to include in nearby object scans.",
+            "type": "int",
+            "default": 150,
+            "min": 0,
+            "max": 1000
+        }
+    }
+}
